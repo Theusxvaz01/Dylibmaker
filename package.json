@@ -1,0 +1,6 @@
+{
+  "name": "dylibmaker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compile C/C++/ObjC source into .dylib for iOS ESign injection"
+}
