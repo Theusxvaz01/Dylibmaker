@@ -1,0 +1,24 @@
+name: Dylibmaker
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile dylib
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          clang -arch arm64 -miphoneos-version-min=14.0 \
+            -isysroot "$SDK" \
+            -dynamiclib -framework Foundation \
+            -o tweak.dylib tweak.c
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: tweak-dylib
+          path: tweak.dylib
